@@ -3,6 +3,8 @@ import { useId } from "react";
 import { nanoid } from "nanoid";
 import s from "./ContactForm.module.css";
 import * as Yup from "yup";
+import { useDispatch } from "react-redux";
+import { addContact } from "../../redux/contactsSlice";
 
 const PhoneBookSchema = Yup.object().shape({
   name: Yup.string()
@@ -16,13 +18,16 @@ const PhoneBookSchema = Yup.object().shape({
     .required("Phone number is required"),
 });
 
-const ContactForm = ({ addContact }) => {
+const ContactForm = () => {
   const nameFieldId = useId();
   const numberFieldId = useId();
+  const dispatch = useDispatch();
+
   const handleSubmit = (values, { resetForm }) => {
-    addContact({ id: nanoid(), ...values });
+    dispatch(addContact({ id: nanoid(), ...values }));
     resetForm();
   };
+
   return (
     <Formik
       initialValues={{ name: "", number: "" }}
